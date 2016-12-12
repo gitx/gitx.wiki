@@ -1,0 +1,47 @@
+# How To Build
+
+Follow these steps to build the app & executable:
+
+```sh
+git clone https://github.com/ssp/gitx.git
+cd gitx
+git submodule update --init --recursive
+
+cd objective-git
+script/bootstrap
+script/update_libgit2
+
+cd ..
+./build.py build release
+```
+
+Subdirectory `build/Release` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
+
+## Troubleshooting
+
+### No module named argh
+
+If the `./build.py build release` step gives you this error:
+
+    Traceback (most recent call last):
+      File "./build.py", line 3, in <module>
+        import argh
+    ImportError: No module named argh
+
+You need to install the python `argh` package:
+
+    $ pip install argh   # may need to `sudo` depending on your python installatin
+
+### Library not Loaded:
+
+If you get this error when trying to run `gitx`:
+
+    $ gitx
+    dyld: Library not loaded: @rpath/ObjectiveGit.framework/ObjectiveGit
+      Referenced from: [...]/gitx
+      Reason: image not found
+
+That's because the `@rpath` for `gitx` needs to point at the directory containing  `ObjectiveGit.framework`, and it doesn't by default.  You can fix it using `install_name_tool`, e.g.:
+
+    $ install_name_tool -add_rpath @loader_path gitx                          # path to the directory gitx resides in
+    $ install_name_tall -add_rpath /path/to/the/build/release/directory gitx  # absolute path
