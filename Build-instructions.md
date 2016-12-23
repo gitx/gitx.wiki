@@ -53,4 +53,4 @@ If you get an error like this when trying to run `git submodule update --init --
 fatal: reference is not a tree: f06bbdd6daf94f090bef084fa7d4df53c2e303eb
 Unable to checkout 'f06bbdd6daf94f090bef084fa7d4df53c2e303eb' in submodule path 'objective-git'
 ```
-Try running the command `git submodule sync`, and then try updating the submodules again.  Furthermore, if the submodule update command issues errors, running again may resolved these and allow it to succeed.
+Try running the command `git submodule sync`, and then try updating the submodules again.  Furthermore, if the submodule update command issues errors, running it again may resolve these and allow it to succeed.
