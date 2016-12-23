@@ -45,3 +45,12 @@ That's because the `@rpath` for `gitx` needs to point at the directory containin
 
     $ install_name_tool -add_rpath @loader_path gitx                          # path to the directory gitx resides in
     $ install_name_tall -add_rpath /path/to/the/build/release/directory gitx  # absolute path
+
+### fatal: reference is not a tree
+
+If you get an error like this when trying to run `git submodule update --init --recursive`
+```
+fatal: reference is not a tree: f06bbdd6daf94f090bef084fa7d4df53c2e303eb
+Unable to checkout 'f06bbdd6daf94f090bef084fa7d4df53c2e303eb' in submodule path 'objective-git'
+```
+Try running the command `git submodule sync`, and then try updating the submodules again.  Furthermore, if the submodule update command issues errors, running again may resolved these and allow it to succeed.
