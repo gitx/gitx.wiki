@@ -30,7 +30,9 @@ If the `./build.py build release` step gives you this error:
 
 You need to install the python `argh` package:
 
-    $ pip install argh   # may need to `sudo` depending on your python installatin
+    $ pip install argh   # may need to `sudo` depending on your python installation
+
+(If you need to install pip, follow these instructions: https://pip.readthedocs.io/en/stable/installing/)
 
 ### Library not Loaded:
 
