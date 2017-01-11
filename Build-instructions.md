@@ -3,7 +3,7 @@
 Follow these steps to build the app & executable:
 
 ```sh
-git clone https://github.com/ssp/gitx.git
+git clone https://github.com/gitx/gitx.git
 cd gitx
 git submodule update --init --recursive
 
