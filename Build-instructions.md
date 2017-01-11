@@ -3,11 +3,9 @@
 Follow these steps to build the app & executable:
 
 ```sh
-git clone https://github.com/gitx/gitx.git
-cd gitx
-git submodule update --init --recursive
+git clone --recursive https://github.com/gitx/gitx.git
 
-cd objective-git
+cd gitx/objective-git
 script/bootstrap
 script/update_libgit2
 
