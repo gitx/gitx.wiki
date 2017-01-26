@@ -32,6 +32,17 @@ You need to install the python `argh` package:
 
 (If you need to install pip, follow these instructions: https://pip.readthedocs.io/en/stable/installing/)
 
+### agvtool requires XCode
+
+If the `./build.py build release` step gives you this error:
+
+    xcode-select: error: tool 'agvtool' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
+
+
+You need to install the full XCode app and switch `xcode-select` to it (source: https://github.com/fastlane/fastlane/issues/6786#issuecomment-257000732):
+
+    $ sudo xcode-select -switch /Applications/Xcode.app/
+
 ### Library not Loaded:
 
 If you get this error when trying to run `gitx`:
