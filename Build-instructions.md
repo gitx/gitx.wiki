@@ -55,7 +55,7 @@ If you get this error when trying to run `gitx`:
 That's because the `@rpath` for `gitx` needs to point at the directory containing  `ObjectiveGit.framework`, and it doesn't by default.  You can fix it using `install_name_tool`, e.g.:
 
     $ install_name_tool -add_rpath @loader_path gitx                          # path to the directory gitx resides in
-    $ install_name_tall -add_rpath /path/to/the/build/release/directory gitx  # absolute path
+    $ install_name_tool -add_rpath /path/to/the/build/release/directory gitx  # absolute path
 
 ### fatal: reference is not a tree
 
