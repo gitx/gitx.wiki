@@ -43,6 +43,17 @@ You need to install the full XCode app and switch `xcode-select` to it (source: 
 
     $ sudo xcode-select -switch /Applications/Xcode.app/
 
+### FileExistsError not defined
+
+If the `./build.py build release` step gives you this error:
+
+    NameError: global name 'FileExistsError' is not defined
+
+You need to install and run python in version 3 instead of 2:
+
+    brew install python3
+    python3 ./build.py build release
+
 ### Library not Loaded:
 
 If you get this error when trying to run `gitx`:
