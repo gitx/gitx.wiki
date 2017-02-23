@@ -5,11 +5,11 @@ Follow these steps to build the app & executable:
 ```sh
 git clone --recursive https://github.com/gitx/gitx.git
 
-cd gitx/External/objective-git
+cd gitx/objective-git
 script/bootstrap
 script/update_libgit2
 
-cd ../..
+cd ..
 Scripts/build.py build release
 ```
 
