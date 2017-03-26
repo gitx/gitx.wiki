@@ -4,8 +4,9 @@ Follow these steps to build the app & executable:
 
 ```sh
 git clone --recursive https://github.com/gitx/gitx.git
+cd gitx
 
-cd gitx/External/objective-git
+cd External/objective-git
 script/bootstrap
 script/update_libgit2
 
