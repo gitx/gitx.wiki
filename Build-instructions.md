@@ -14,7 +14,7 @@ cd ../..
 Scripts/build.py build release
 ```
 
-Subdirectory `build/GitX` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
+Subdirectory `build/Release` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
 
 ## Troubleshooting
 
