@@ -11,7 +11,13 @@ script/bootstrap
 script/update_libgit2
 
 cd ../..
-Scripts/build.py build release
+
+# for personal releases
+Scripts/build.py build debug
+
+# …or for official releases:
+# 
+#   Scripts/build.py build release
 ```
 
 Subdirectory `build/Release` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
