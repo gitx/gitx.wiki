@@ -6,6 +6,7 @@ Follow these steps to build the app & executable:
 git clone --recursive https://github.com/gitx/gitx.git
 cd gitx
 
+git submodule update --init --recursive
 cd External/objective-git
 script/bootstrap
 script/update_libgit2
