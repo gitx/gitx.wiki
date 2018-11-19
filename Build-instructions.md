@@ -1,6 +1,8 @@
 # How To Build
 
-Follow these steps to build the app & executable:
+At least Xcode 10.1 is required to build, so you might want to look at [prebuilt versions](https://github.com/gitx/gitx/releases).
+
+Follow these steps to build the app & command-line tool:
 
 ```sh
 git clone --recursive https://github.com/gitx/gitx.git
@@ -13,43 +15,17 @@ script/update_libgit2
 
 cd ../..
 
-# for personal releases
-Scripts/build.py build debug
+# for a debug build
+Scripts/build.py debug
 
-# …or for official releases:
+# …or for a release build:
 # 
-#   Scripts/build.py build release
+#   Scripts/build.py release
 ```
 
 Subdirectory `build/Release` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
 
 ## Troubleshooting
-
-### No module named argh
-
-If the `./build.py build release` step gives you this error:
-
-    Traceback (most recent call last):
-      File "./build.py", line 3, in <module>
-        import argh
-    ImportError: No module named argh
-
-You need to install the python `argh` package:
-
-    $ pip install argh   # may need to `sudo` depending on your python installation
-
-(If you need to install pip, follow these instructions: https://pip.readthedocs.io/en/stable/installing/)
-
-### agvtool requires XCode
-
-If the `./build.py build release` step gives you this error:
-
-    xcode-select: error: tool 'agvtool' requires Xcode, but active developer directory '/Library/Developer/CommandLineTools' is a command line tools instance
-
-
-You need to install the full XCode app and switch `xcode-select` to it (source: https://github.com/fastlane/fastlane/issues/6786#issuecomment-257000732):
-
-    $ sudo xcode-select -switch /Applications/Xcode.app/
 
 ### FileExistsError not defined
 
@@ -61,20 +37,6 @@ You need to install and run python in version 3 instead of 2:
 
     brew install python3
     python3 ./build.py build release
-
-### Library not Loaded:
-
-If you get this error when trying to run `gitx`:
-
-    $ gitx
-    dyld: Library not loaded: @rpath/ObjectiveGit.framework/ObjectiveGit
-      Referenced from: [...]/gitx
-      Reason: image not found
-
-That's because the `@rpath` for `gitx` needs to point at the directory containing  `ObjectiveGit.framework`, and it doesn't by default.  You can fix it using `install_name_tool`, e.g.:
-
-    $ install_name_tool -add_rpath @loader_path gitx                          # path to the directory gitx resides in
-    $ install_name_tool -add_rpath /path/to/the/build/release/directory gitx  # absolute path
 
 ### fatal: reference is not a tree
 
