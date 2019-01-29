@@ -16,11 +16,11 @@ script/update_libgit2
 cd ../..
 
 # for a debug build
-Scripts/build.py build debug
+Scripts/build.py debug
 
 # …or for a release build:
 # 
-#   Scripts/build.py build release
+#   Scripts/build.py release
 ```
 
 Subdirectory `build/Release` will contain `GitX.app` and the command-line executable `gitx`, as well as `ObjectiveGit.framework` (see below).    You can move that directory to wherever you want to install it (including leaving it where it is).
@@ -29,14 +29,14 @@ Subdirectory `build/Release` will contain `GitX.app` and the command-line execut
 
 ### FileExistsError not defined
 
-If the `./build.py build release` step gives you this error:
+If the `./build.py release` step gives you this error:
 
     NameError: global name 'FileExistsError' is not defined
 
 You need to install and run python in version 3 instead of 2:
 
     brew install python3
-    python3 ./build.py build release
+    python3 ./build.py release
 
 ### fatal: reference is not a tree
 
