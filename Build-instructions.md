@@ -46,3 +46,8 @@ fatal: reference is not a tree: f06bbdd6daf94f090bef084fa7d4df53c2e303eb
 Unable to checkout 'f06bbdd6daf94f090bef084fa7d4df53c2e303eb' in submodule path 'objective-git'
 ```
 Try running the command `git submodule sync`, and then try updating the submodules again.  Furthermore, if the submodule update command issues errors, running it again may resolve these and allow it to succeed.
+
+
+### Unable to build, not found: -lcrypto. (Mojave 10.14.6)
+
+If you get an error like this be sure to install openssl `brew install openssl`
