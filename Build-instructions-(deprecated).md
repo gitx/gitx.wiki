@@ -1,4 +1,4 @@
-# How To Build
+# How To Build (deprecated)
 
 At least Xcode 10.1 is required to build, so you might want to look at [prebuilt versions](https://github.com/gitx/gitx/releases).
 
